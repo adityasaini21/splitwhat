@@ -8,6 +8,7 @@ const { visible = true } = Astro.props;
 
 <div
   id="splash-screen"
+  data-visible={visible ? 'true' : 'false'}
   class={[
     'fixed inset-0 z-[99999] flex flex-col items-center justify-center',
     'bg-[#0f172a] text-white transition-opacity duration-700 ease-out',
@@ -58,20 +59,28 @@ const { visible = true } = Astro.props;
 <script is:inline>
   (function () {
     const splash = document.getElementById('splash-screen');
-    const alreadyShown = sessionStorage.getItem('sw:splash:shown');
-    if (alreadyShown === '1' && splash) {
+    if (!splash) return;
+
+    let alreadyShown = null;
+    try {
+      alreadyShown = sessionStorage.getItem('sw:splash:shown');
+    } catch (e) {}
+
+    if (alreadyShown === '1') {
       splash.style.opacity = '0';
-      setTimeout(() => { splash.remove?.(); }, 700);
+      splash.style.pointerEvents = 'none';
+      splash.remove();
       return;
     }
 
     // Only show the full intro when launched as a standalone PWA (home screen)
     // or on first visit. For regular browser visits we still show briefly.
+    const isVisible = splash.dataset.visible !== 'false';
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
                          navigator.standalone === true;
 
-    if (!visible && !isStandalone) {
-      if (splash) splash.remove?.();
+    if (!isVisible && !isStandalone) {
+      splash.remove();
       return;
     }
 
@@ -79,10 +88,12 @@ const { visible = true } = Astro.props;
     const start = performance.now();
 
     function hide() {
-      sessionStorage.setItem('sw:splash:shown', '1');
-      if (!splash) return;
+      try {
+        sessionStorage.setItem('sw:splash:shown', '1');
+      } catch (e) {}
       splash.style.opacity = '0';
-      setTimeout(() => { splash.remove?.(); }, 700);
+      splash.style.pointerEvents = 'none';
+      setTimeout(() => { splash.remove(); }, 700);
     }
 
     // Ensure at least ~2s, then hide
