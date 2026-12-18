@@ -32,7 +32,7 @@ import Layout from '../layouts/Layout.astro';
               <span class="text-lg">📧</span>
               <div>
                 <div class="text-xs font-bold text-ink">Email Feedback</div>
-                <a href="mailto:hello@splitwhat.com" class="text-xs text-indigo-500 hover:underline">hello@splitwhat.com</a>
+                <a href="mailto:adityasaini7408@gmail.com" class="text-xs text-primary hover:underline">adityasaini7408@gmail.com</a>
               </div>
             </div>
 
@@ -159,6 +159,9 @@ import Layout from '../layouts/Layout.astro';
         const message = (document.getElementById('contact-message') as HTMLTextAreaElement).value;
 
         console.log("Feedback Form Submitted:", { name, email, subject, message });
+
+        const mailtoBody = `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`;
+        window.location.href = `mailto:adityasaini7408@gmail.com?subject=${encodeURIComponent(subject || 'Contact Form Submission')}&body=${encodeURIComponent(mailtoBody)}`;
         
         form.reset();
       });
