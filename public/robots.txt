@@ -6,4 +6,4 @@ Allow: /contact
 Allow: /privacy
 Allow: /terms
 
-Sitemap: https://splitwhat.com/sitemap.xml
+Sitemap: https://splitwhat.com/sitemap-index.xml
