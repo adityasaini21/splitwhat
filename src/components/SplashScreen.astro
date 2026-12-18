@@ -1,0 +1,93 @@
+---
+interface Props {
+  visible?: boolean;
+}
+
+const { visible = true } = Astro.props;
+---
+
+<div
+  id="splash-screen"
+  class={[
+    'fixed inset-0 z-[99999] flex flex-col items-center justify-center',
+    'bg-[#0f172a] text-white transition-opacity duration-700 ease-out',
+    visible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none',
+  ].join(' ')}
+>
+  <!-- Premium mesh gradient glow behind logo -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-indigo-500/20 blur-[64px] animate-[pulse_8s_ease-in-out_infinite]"></div>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-violet-500/15 blur-[48px] animate-[pulse_10s_ease-in-out_infinite] duration-[10s] delay-[2s]"></div>
+
+  <div class="relative z-10 flex flex-col items-center justify-center space-y-6">
+    <!-- Logo -->
+    <div class="relative group">
+      <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-2xl shadow-indigo-500/30 blur-[1px] group-hover:scale-105 transition-transform duration-500"></div>
+      <img
+        src="/iconnewnew.png"
+        alt="SplitWhat"
+        class="relative w-24 h-24 rounded-2xl object-cover border border-white/10 bg-white/5 p-1 shadow-lg z-10 group-hover:rotate-12 transition-transform duration-700 ease-out"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
+
+    <!-- Brand -->
+    <h1 class="text-3xl sm:text-4xl font-black tracking-tighter text-white bg-clip-text text-transparent bg-gradient-to-r from-white via-indigo-300 to-violet-300 drop-shadow-lg">
+      SplitWhat
+    </h1>
+    <p class="text-xs sm:text-sm tracking-[0.2em] uppercase text-indigo-200/90 font-semibold opacity-90">
+      Split bills instantly
+    </p>
+
+    <!-- Premium subtle loader line -->
+    <div class="w-40 h-1 rounded-full bg-white/10 overflow-hidden">
+      <div
+        class="h-full bg-gradient-to-r from-indigo-400 via-white to-violet-400 animate-[sweep_2s_ease-in-out_infinite]"
+      ></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes sweep {
+    0% { transform: translateX(-100%); }
+    40%, 100% { transform: translateX(300%); }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const splash = document.getElementById('splash-screen');
+    const alreadyShown = sessionStorage.getItem('sw:splash:shown');
+    if (alreadyShown === '1' && splash) {
+      splash.style.opacity = '0';
+      setTimeout(() => { splash.remove?.(); }, 700);
+      return;
+    }
+
+    // Only show the full intro when launched as a standalone PWA (home screen)
+    // or on first visit. For regular browser visits we still show briefly.
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+                         navigator.standalone === true;
+
+    if (!visible && !isStandalone) {
+      if (splash) splash.remove?.();
+      return;
+    }
+
+    const showMs = 2000;
+    const start = performance.now();
+
+    function hide() {
+      sessionStorage.setItem('sw:splash:shown', '1');
+      if (!splash) return;
+      splash.style.opacity = '0';
+      setTimeout(() => { splash.remove?.(); }, 700);
+    }
+
+    // Ensure at least ~2s, then hide
+    const elapsed = performance.now() - start;
+    const delay = Math.max(0, showMs - elapsed);
+    setTimeout(hide, delay);
+  })();
+</script>
