@@ -1,9 +1,0 @@
-User-agent: *
-Allow: /
-Allow: /app
-Allow: /about
-Allow: /contact
-Allow: /privacy
-Allow: /terms
-
-Sitemap: https://splitwhat.vercel.app/sitemap.xml
