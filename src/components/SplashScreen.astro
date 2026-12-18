@@ -84,7 +84,7 @@ const { visible = true } = Astro.props;
       return;
     }
 
-    const showMs = 2000;
+    const showMs = 1000;
     const start = performance.now();
 
     function hide() {
@@ -96,7 +96,7 @@ const { visible = true } = Astro.props;
       setTimeout(() => { splash.remove(); }, 700);
     }
 
-    // Ensure at least ~2s, then hide
+    // Ensure at least ~1s, then hide
     const elapsed = performance.now() - start;
     const delay = Math.max(0, showMs - elapsed);
     setTimeout(hide, delay);
