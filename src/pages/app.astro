@@ -214,9 +214,9 @@ import Layout from '../layouts/Layout.astro';
         </div>
 
         <!-- Add Expense Form Container (Acts as Bottom Sheet on Mobile) -->
-        <div id="add-expense-card-container" class="fixed inset-x-0 bottom-0 z-50 rounded-t-3xl bg-canvas p-6 shadow-2xl transform translate-y-full transition-transform duration-300 md:relative md:inset-auto md:translate-y-0 md:rounded-2xl md:shadow-none md:z-auto md:bg-transparent md:p-0 order-3 lg:order-none">
+        <div id="add-expense-card-container" class="fixed inset-x-0 bottom-0 z-50 flex flex-col max-h-[min(80dvh,calc(100dvh-5.5rem))] rounded-t-3xl bg-canvas p-4 pt-3 shadow-2xl transform translate-y-full transition-transform duration-300 md:block md:max-h-none md:relative md:inset-auto md:translate-y-0 md:rounded-2xl md:shadow-none md:z-auto md:bg-transparent md:p-0 order-3 lg:order-none">
           
-          <div class="vercel-card p-6 h-full md:h-auto overflow-y-auto max-h-[85vh] md:max-h-none">
+          <div class="vercel-card p-6 min-h-0 flex-1 md:flex-none md:h-auto overflow-y-auto md:max-h-none">
             <!-- Drag indicator / Close handle for Mobile Sheet -->
             <div class="flex flex-col items-center pb-4 md:hidden">
               <div class="w-12 h-1.5 bg-zinc-300 dark:bg-zinc-700 rounded-full mb-3"></div>
@@ -225,7 +225,8 @@ import Layout from '../layouts/Layout.astro';
                 <button 
                   id="close-mobile-sheet-btn" 
                   type="button" 
-                  class="text-mute hover:text-ink font-semibold text-lg p-1"
+                  aria-label="Close Add Expense"
+                  class="flex h-9 w-9 items-center justify-center rounded-full text-mute hover:bg-canvas-soft-2 hover:text-ink font-semibold text-lg transition-colors cursor-pointer"
                 >
                   ✕
                 </button>
