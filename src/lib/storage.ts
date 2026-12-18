@@ -41,11 +41,25 @@ export function loadCurrentGroup(): GroupState | null {
   }
 }
 
+function isNonEmptyGroupState(state: GroupState): boolean {
+  return state.members.length > 0 || state.expenses.length > 0;
+}
+
 export function saveToRecents(state: GroupState): void {
   try {
     const recents = loadRecents();
     // Remove if already exists with same ID to avoid duplicates
     const filtered = recents.filter((r) => r.id !== state.id);
+
+    // Do not store empty groups (0 members and 0 expenses) in recent history
+    if (!isNonEmptyGroupState(state)) {
+      if (filtered.length > 0) {
+        localStorage.setItem(RECENTS_KEY, JSON.stringify(filtered));
+      } else {
+        localStorage.removeItem(RECENTS_KEY);
+      }
+      return;
+    }
     
     // We only want to save a snapshot. Keep last 5.
     filtered.unshift(state);
@@ -63,7 +77,9 @@ export function loadRecents(): GroupState[] {
     if (!data) return [];
     const parsed = JSON.parse(data);
     if (Array.isArray(parsed)) {
-      const validRecents = parsed.filter(isValidGroupState);
+      const validRecents = parsed.filter(
+        (item): item is GroupState => isValidGroupState(item) && isNonEmptyGroupState(item)
+      );
       return validRecents;
     }
     return [];
